@@ -1,0 +1,105 @@
+{
+  "revision": "A0",
+  "status": "EXPERIMENTAL",
+  "units": "mm",
+  "axes": {
+    "X": "forward",
+    "Y": "left",
+    "Z": "up"
+  },
+  "origin": "midpoint of acoustic centroids",
+  "baseline_sweep": [
+    120,
+    135,
+    150
+  ],
+  "nominal_baseline": 135,
+  "vendor_pcb_diameter": 73,
+  "modeled_adjacent_pitch": 44,
+  "ears": {
+    "L": {
+      "centroid": [
+        0,
+        67.5,
+        0
+      ],
+      "normal": [
+        0,
+        1,
+        0
+      ],
+      "quadrants": {
+        "X-22Z-22": [
+          -22,
+          67.5,
+          -22
+        ],
+        "X-22Z+22": [
+          -22,
+          67.5,
+          22
+        ],
+        "X+22Z-22": [
+          22,
+          67.5,
+          -22
+        ],
+        "X+22Z+22": [
+          22,
+          67.5,
+          22
+        ]
+      },
+      "measured_rotation": null,
+      "measured_mirror": null,
+      "usb_channel_map": null
+    },
+    "R": {
+      "centroid": [
+        0,
+        -67.5,
+        0
+      ],
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "quadrants": {
+        "X-22Z-22": [
+          -22,
+          -67.5,
+          -22
+        ],
+        "X-22Z+22": [
+          -22,
+          -67.5,
+          22
+        ],
+        "X+22Z-22": [
+          22,
+          -67.5,
+          -22
+        ],
+        "X+22Z+22": [
+          22,
+          -67.5,
+          22
+        ]
+      },
+      "measured_rotation": null,
+      "measured_mirror": null,
+      "usb_channel_map": null
+    }
+  },
+  "open": [
+    "inlet measurements",
+    "channel permutations",
+    "board orientation",
+    "FPC bend clearance",
+    "mount holes and standoffs",
+    "core placement",
+    "approved head envelope",
+    "USB power"
+  ]
+}
