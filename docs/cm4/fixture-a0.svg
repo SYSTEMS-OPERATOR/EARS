@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="620" viewBox="0 0 860 620" role="img" aria-labelledby="title">
+  <title id="title">Experimental A0 fixture, three orthographic views and exploded routing</title>
+  <defs>
+    <marker id="arrow" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto-start-reverse">
+      <path d="M0 0 L6 3 L0 6z" fill="#26364a"/>
+    </marker>
+  </defs>
+  <rect width="860" height="620" fill="#f4f7fa"/>
+  <g font-family="sans-serif" fill="#15293f">
+    <text x="30" y="40" font-size="25">EARS A0 · Opposed stock Circular-4 arrays</text>
+    <text x="30" y="67" font-size="14">Experimental · orthographic dimensions in mm · exploded routing schematic</text>
+    <g font-size="16" font-weight="bold">
+      <text x="30" y="112">Front (+X view)</text>
+      <text x="322" y="112">Top (+Z view)</text>
+      <text x="615" y="112">Left (+Y view)</text>
+      <text x="30" y="365">Exploded routing</text>
+    </g>
+    <g fill="none" stroke="#26364a" stroke-width="1.4">
+      <path d="M65 145v120m135-120v120 M359 145v120m135-120v120" stroke="#126e80" stroke-width="3"/>
+      <path d="M65 168h135v73H65z M359 168h135v73H359z" stroke-dasharray="5 4"/>
+      <path d="M65 280h135 M359 280h135" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+      <path d="M96 203H40 M171 203h56 M390 203h-56 M465 203h56" marker-end="url(#arrow)"/>
+      <circle cx="696" cy="204.5" r="36.5" stroke="#126e80" stroke-width="2"/>
+      <path d="M674 182.5h44v44h-44z" stroke-dasharray="3 3"/>
+      <path d="M674 257h44 M652 168v73" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    </g>
+    <g fill="#126e80">
+      <circle cx="674" cy="182.5" r="3"/><circle cx="718" cy="182.5" r="3"/>
+      <circle cx="674" cy="226.5" r="3"/><circle cx="718" cy="226.5" r="3"/>
+    </g>
+    <g font-size="13">
+      <text x="52" y="137">R / −Y</text><text x="180" y="137">L / +Y</text>
+      <text x="345" y="137">L / +Y</text><text x="474" y="137">R / −Y</text>
+      <text x="112" y="198">+Z ↑</text><text x="409" y="198">+X ↑</text>
+      <text x="68" y="303">B = 135 (120 / 150)</text>
+      <text x="362" y="303">B = 135 (120 / 150)</text>
+      <text x="610" y="207">Ø73</text><text x="685" y="278">44</text>
+      <text x="751" y="195">+Z ↑</text><text x="751" y="217">+X ←</text>
+    </g>
+    <g stroke="#126e80" fill="#e6f2f4" stroke-width="2">
+      <circle cx="86" cy="455" r="38"/><circle cx="774" cy="455" r="38"/>
+      <rect x="208" y="432" width="90" height="46" rx="6"/>
+      <rect x="562" y="432" width="90" height="46" rx="6"/>
+      <rect x="368" y="432" width="124" height="46" rx="6"/>
+    </g>
+    <g fill="none" stroke="#26364a" stroke-width="1.4" marker-end="url(#arrow)">
+      <path d="M128 455h75"/><path d="M302 455h61"/><path d="M732 455h-75"/>
+      <path d="M558 455h-61"/><path d="M430 484v48"/>
+    </g>
+    <g font-size="13" text-anchor="middle">
+      <text x="86" y="460">L array</text><text x="774" y="460">R array</text>
+      <text x="253" y="460">L XVF3800</text><text x="607" y="460">R XVF3800</text>
+      <text x="430" y="460">reTerminal CM4</text>
+      <text x="164" y="438">FPC 200</text><text x="696" y="438">FPC 200</text>
+      <text x="331" y="438">USB</text><text x="529" y="438">USB</text>
+      <text x="493" y="510">Wired Ethernet</text>
+      <text x="430" y="554">Remote AGX Orin</text>
+    </g>
+    <text x="30" y="595" font-size="13">Dashed outlines show conceptual support. Fasteners, core location and shell clearance are OPEN.</text>
+  </g>
+</svg>

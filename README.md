@@ -65,3 +65,7 @@ The companion SVGs under `hardware/dimensions/diagrams/` show only published
 envelopes and acoustic coordinates. Unknown board widths, thicknesses, component
 positions, and mounting-hole coordinates remain explicitly unresolved rather
 than being estimated from product photographs.
+
+## CM4 bilateral development
+
+[EARS-WD-001 A0 fixture, capture design and bench procedure](docs/cm4/README.md).
