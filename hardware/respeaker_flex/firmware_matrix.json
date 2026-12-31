@@ -118,10 +118,10 @@
     "default_map": {
       "1": "processed output L",
       "2": "processed output R",
-      "3": "raw microphone 1",
-      "4": "raw microphone 2",
-      "5": "raw microphone 3",
-      "6": "raw microphone 4"
+      "3": "raw microphone signal 1 (physical mic order unverified)",
+      "4": "raw microphone signal 2 (physical mic order unverified)",
+      "5": "raw microphone signal 3 (physical mic order unverified)",
+      "6": "raw microphone signal 4 (physical mic order unverified)"
     },
     "configurable_since": "1.0.2",
     "route_commands": [
@@ -137,5 +137,15 @@
     "policy": "Vendor firmware is the reference baseline, not a permanent version lock.",
     "provenance_rule": "Fork from a recorded upstream revision and preserve source revision, build configuration, geometry, transport, sample rate, channel count, and route defaults with every custom image.",
     "first_candidate": "Circular USB 16 kHz six-channel profile, preserving processed L/R plus four independently inspectable direct-output channels."
-  }
+  },
+  "release_delta_from_1_0_3": [
+    {
+      "version": "1.0.4",
+      "change": "Added independent AIC3104 headphone and line-out level control."
+    },
+    {
+      "version": "1.0.5",
+      "change": "Fixed 48 kHz USB anti-imaging upsampling and corrected the default USB 48 kHz AEC system delay."
+    }
+  ]
 }
