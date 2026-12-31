@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "recorded_at": "2026-09-01T00:00:00Z",
-  "repository_revision": "0225b7fbd331f307aa2b04a2f53b514c1adfaef4",
-  "current_observed_release": "1.0.3",
+  "recorded_at": "2026-12-31T00:53:00Z",
+  "repository_revision": "503bb34fb870b9bb6d62ea5b4520f1a5962952a0",
+  "current_observed_release": "1.0.5",
   "naming": {
     "geometry": {
       "c": "circular",
@@ -16,70 +16,70 @@
   },
   "profiles": [
     {
-      "file": "respeaker_flex_usb_c16k2ch_v1.0.3.bin",
+      "file": "respeaker_flex_usb_c16k2ch_v1.0.5.bin",
       "transport": "usb",
       "geometry": "circular",
       "sample_rate_hz": 16000,
       "channels": 2
     },
     {
-      "file": "respeaker_flex_usb_c16k6ch_v1.0.3.bin",
+      "file": "respeaker_flex_usb_c16k6ch_v1.0.5.bin",
       "transport": "usb",
       "geometry": "circular",
       "sample_rate_hz": 16000,
       "channels": 6
     },
     {
-      "file": "respeaker_flex_usb_c48k2ch_v1.0.3.bin",
+      "file": "respeaker_flex_usb_c48k2ch_v1.0.5.bin",
       "transport": "usb",
       "geometry": "circular",
       "sample_rate_hz": 48000,
       "channels": 2
     },
     {
-      "file": "respeaker_flex_usb_l16k2ch_v1.0.3.bin",
+      "file": "respeaker_flex_usb_l16k2ch_v1.0.5.bin",
       "transport": "usb",
       "geometry": "linear",
       "sample_rate_hz": 16000,
       "channels": 2
     },
     {
-      "file": "respeaker_flex_usb_l16k6ch_v1.0.3.bin",
+      "file": "respeaker_flex_usb_l16k6ch_v1.0.5.bin",
       "transport": "usb",
       "geometry": "linear",
       "sample_rate_hz": 16000,
       "channels": 6
     },
     {
-      "file": "respeaker_flex_usb_l48k2ch_v1.0.3.bin",
+      "file": "respeaker_flex_usb_l48k2ch_v1.0.5.bin",
       "transport": "usb",
       "geometry": "linear",
       "sample_rate_hz": 48000,
       "channels": 2
     },
     {
-      "file": "respeaker_flex_i2s_c16k2ch_v1.0.3.bin",
+      "file": "respeaker_flex_i2s_c16k2ch_v1.0.5.bin",
       "transport": "i2s",
       "geometry": "circular",
       "sample_rate_hz": 16000,
       "channels": 2
     },
     {
-      "file": "respeaker_flex_i2s_c48k2ch_v1.0.3.bin",
+      "file": "respeaker_flex_i2s_c48k2ch_v1.0.5.bin",
       "transport": "i2s",
       "geometry": "circular",
       "sample_rate_hz": 48000,
       "channels": 2
     },
     {
-      "file": "respeaker_flex_i2s_l16k2ch_v1.0.3.bin",
+      "file": "respeaker_flex_i2s_l16k2ch_v1.0.5.bin",
       "transport": "i2s",
       "geometry": "linear",
       "sample_rate_hz": 16000,
       "channels": 2
     },
     {
-      "file": "respeaker_flex_i2s_l48k2ch_v1.0.3.bin",
+      "file": "respeaker_flex_i2s_l48k2ch_v1.0.5.bin",
       "transport": "i2s",
       "geometry": "linear",
       "sample_rate_hz": 48000,
@@ -95,17 +95,17 @@
   "preferred_profiles_for_sophy": [
     {
       "use": "Jetson first-pass head array",
-      "file": "respeaker_flex_usb_c48k2ch_v1.0.3.bin",
+      "file": "respeaker_flex_usb_c48k2ch_v1.0.5.bin",
       "reason": "Circular geometry, direct USB integration, and 48 kHz stereo without ESP32 or radio dependency."
     },
     {
       "use": "Jetson raw-array experiments",
-      "file": "respeaker_flex_usb_c16k6ch_v1.0.3.bin",
+      "file": "respeaker_flex_usb_c16k6ch_v1.0.5.bin",
       "reason": "Exposes the six-channel profile for processed plus microphone channels; verify channel ordering before capture."
     },
     {
       "use": "Hardwired ESP32S3 bridge",
-      "file": "respeaker_flex_i2s_c48k2ch_v1.0.3.bin",
+      "file": "respeaker_flex_i2s_c48k2ch_v1.0.5.bin",
       "reason": "Circular geometry with I2S audio and I2C control; radios can remain disabled."
     }
   ],
@@ -113,5 +113,29 @@
     "flex-official-repository",
     "flex-seeed-introduction",
     "flex-seeed-xiao-introduction"
-  ]
+  ],
+  "six_channel_usb_routing": {
+    "default_map": {
+      "1": "processed output L",
+      "2": "processed output R",
+      "3": "raw microphone 1",
+      "4": "raw microphone 2",
+      "5": "raw microphone 3",
+      "6": "raw microphone 4"
+    },
+    "configurable_since": "1.0.2",
+    "route_commands": [
+      "AUDIO_MGR_OP_CH3",
+      "AUDIO_MGR_OP_CH4",
+      "AUDIO_MGR_OP_CH5",
+      "AUDIO_MGR_OP_CH6"
+    ],
+    "persistence": "Channels 3 through 6 support product defaults and saved routing configurations.",
+    "calibration_rule": "Read all four active route tuples before EARS channel calibration. Treat channels 3 through 6 as raw microphones only after the route state or known factory defaults establish that mapping."
+  },
+  "custom_firmware": {
+    "policy": "Vendor firmware is the reference baseline, not a permanent version lock.",
+    "provenance_rule": "Fork from a recorded upstream revision and preserve source revision, build configuration, geometry, transport, sample rate, channel count, and route defaults with every custom image.",
+    "first_candidate": "Circular USB 16 kHz six-channel profile, preserving processed L/R plus four independently inspectable direct-output channels."
+  }
 }
