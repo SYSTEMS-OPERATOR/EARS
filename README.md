@@ -32,14 +32,16 @@ src/ears/               Reviewed Python control code
 
 Read operations are the default. Commands that write configuration, save to
 flash, clear configuration, reboot, or enter DFU must be explicit operator
-actions. The first-pass Python module therefore exposes only read-only status
-and direction-of-arrival functions.
+actions. The Python module exposes passive status, direction-of-arrival, and
+read-side inspection of selected configuration registers. It never writes those
+registers.
 
 ## Quick start
 
 ```bash
 python -m pip install -e .
 python scripts/read_doa.py
+python scripts/read_flex_routes.py
 ```
 
 Linux may require an appropriate udev rule or elevated USB permissions.
@@ -56,7 +58,16 @@ profile.
 The current read-only EARS control subset is source-compatible with reSpeaker
 Flex. Compatibility boundaries, firmware selection, DFU recovery, and proposed
 Jetson/ESP32 topologies are recorded under `hardware/respeaker_flex/`. Firmware
-images remain upstream and are never selected by version number alone.
+images remain upstream and are never selected by version number alone. The
+tracked upstream Flex baseline is v1.0.5. Six-channel USB firmware defaults to
+processed L/R on channels 1-2 and four raw microphone lanes on channels 3-6,
+but Flex v1.0.2+ permits channels 3-6 to be rerouted and persisted. EARS
+therefore reads those routes before channel calibration.
+
+Vendor images are a reproducible baseline, not a permanent firmware lock.
+Custom EARS images should fork from a recorded upstream revision and preserve
+build provenance plus transport, geometry, sample rate, channel count, and
+route defaults.
 
 ## Dimensional references
 
