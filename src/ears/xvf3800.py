@@ -57,7 +57,7 @@ class USBDevice(Protocol):
 
 @dataclass(frozen=True, slots=True)
 class ParameterSpec:
-    """Describe one read-only XVF3800 vendor command."""
+    """Describe one XVF3800 vendor command exposed only through a read path."""
 
     resource_id: int
     command_id: int
@@ -74,6 +74,15 @@ class DirectionOfArrival:
     speech_detected: bool
 
 
+@dataclass(frozen=True, slots=True)
+class USBDirectOutputRoute:
+    """One configured Flex USB direct-output route."""
+
+    channel: int
+    category: int
+    source: int
+
+
 class XVF3800Error(RuntimeError):
     """Base error raised by the curated XVF3800 interface."""
 
@@ -84,6 +93,10 @@ class DeviceNotFoundError(XVF3800Error):
 
 class DeviceStatusError(XVF3800Error):
     """Raised when firmware returns a status other than success or retry."""
+
+
+class UnsupportedFirmwareError(XVF3800Error):
+    """Raised when a passive feature is unavailable on the detected firmware."""
 
 
 # This registry is intentionally narrow. It contains only telemetry needed for
@@ -130,6 +143,34 @@ _PARAMETERS: Final[dict[str, ParameterSpec]] = {
         2,
         "radians",
         "Processed and auto-selected output azimuths.",
+    ),
+    "AUDIO_MGR_OP_CH3": ParameterSpec(
+        35,
+        28,
+        2,
+        "uint8",
+        "Flex USB channel 3 direct-output route: category, source.",
+    ),
+    "AUDIO_MGR_OP_CH4": ParameterSpec(
+        35,
+        29,
+        2,
+        "uint8",
+        "Flex USB channel 4 direct-output route: category, source.",
+    ),
+    "AUDIO_MGR_OP_CH5": ParameterSpec(
+        35,
+        30,
+        2,
+        "uint8",
+        "Flex USB channel 5 direct-output route: category, source.",
+    ),
+    "AUDIO_MGR_OP_CH6": ParameterSpec(
+        35,
+        31,
+        2,
+        "uint8",
+        "Flex USB channel 6 direct-output route: category, source.",
     ),
     "DOA_VALUE": ParameterSpec(
         20,
@@ -274,6 +315,38 @@ class XVF3800:
         if not isinstance(value, tuple) or len(value) != 3:
             raise DeviceStatusError("Firmware returned an invalid version payload.")
         return tuple(int(part) for part in value)
+
+    def usb_direct_output_routes(self) -> tuple[USBDirectOutputRoute, ...]:
+        """Read Flex USB channels 3-6 without modifying their configuration.
+
+        Flex firmware v1.0.2 added independently configurable direct-output
+        routing for these channels. The returned category/source identifiers are
+        deliberately left numeric until a source table is established for the
+        exact firmware build.
+        """
+        version = self.firmware_version()
+        if version < (1, 0, 2):
+            raise UnsupportedFirmwareError(
+                "USB direct-output route inspection requires Flex firmware "
+                "v1.0.2 or newer."
+            )
+
+        routes = []
+        for channel in range(3, 7):
+            value = self.read(f"AUDIO_MGR_OP_CH{channel}")
+            if not isinstance(value, tuple) or len(value) != 2:
+                raise DeviceStatusError(
+                    f"Firmware returned an invalid route payload for channel {channel}."
+                )
+            category, source = (int(part) for part in value)
+            routes.append(
+                USBDirectOutputRoute(
+                    channel=channel,
+                    category=category,
+                    source=source,
+                )
+            )
+        return tuple(routes)
 
     def direction_of_arrival(self) -> DirectionOfArrival:
         """Return the current azimuth and speech-presence decision."""
