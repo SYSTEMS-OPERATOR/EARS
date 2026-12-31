@@ -6,7 +6,7 @@ from collections.abc import Sequence
 
 import pytest
 
-from ears.xvf3800 import XVF3800, DeviceStatusError, UnsupportedFirmwareError
+from ears.xvf3800 import DeviceStatusError, UnsupportedFirmwareError, XVF3800
 
 
 class FakeDevice:
