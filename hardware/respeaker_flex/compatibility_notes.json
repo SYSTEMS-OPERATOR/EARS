@@ -1,28 +1,49 @@
 {
   "schema_version": "1.0",
-  "recorded_at": "2026-09-01T00:00:00Z",
+  "recorded_at": "2026-12-31T00:53:00Z",
   "subject": "Compatibility between EARS' curated XVF3800 interface and reSpeaker Flex.",
   "result": {
     "status": "read_only_control_path_compatible",
     "confidence": "high_from_source_comparison_pending_physical_device_test",
-    "summary": "Flex uses the same XVF3800 vendor-control architecture. All commands used by the current EARS read-only module match the official Flex full host table."
+    "summary": "Flex uses the same XVF3800 vendor-control architecture. EARS now includes passive inspection of the v1.0.2+ USB direct-output route registers used by six-channel Flex firmware."
   },
   "source_comparison": {
-    "flex_host_blob": "c0e08f24c60aaa78eac3533ea7761875a9cdfc3c",
-    "standard_host_blob": "a5f43338b927ab187e4b5bd0c5049ebc5f11a249",
-    "flex_command_count": 119,
-    "standard_command_count": 117,
-    "shared_commands": 115,
-    "shared_schema_mismatches": 0,
-    "flex_only": [
-      "AUDIO_MGR_OP_CH3",
-      "AUDIO_MGR_OP_CH4",
-      "AUDIO_MGR_OP_CH5",
-      "AUDIO_MGR_OP_CH6"
+    "flex_host_blob": "a38ba4efd2e71df08b231fa277b03c389c818f14",
+    "standard_host_blob": "4dc63d9ea767e9ba1164204d5672d5e35879464b",
+    "flex_command_count": 121,
+    "standard_command_count": 130,
+    "shared_commands": 121,
+    "shared_schema_mismatches": 1,
+    "shared_schema_mismatch_details": [
+      {
+        "command": "GPO_READ_VALUES",
+        "flex": {
+          "resource": 20,
+          "cmd": 0,
+          "len": 6,
+          "access": "ro",
+          "type": "uint8"
+        },
+        "standard": {
+          "resource": 20,
+          "cmd": 0,
+          "len": 5,
+          "access": "ro",
+          "type": "uint8"
+        }
+      }
     ],
+    "flex_only": [],
     "standard_only": [
-      "AIC3104_HP_LEVEL",
-      "AIC3104_LINEOUT_LEVEL"
+      "GPI_READ_VALUES",
+      "GPI_INDEX",
+      "GPI_EVENT_CONFIG",
+      "GPI_ACTIVE_LEVEL",
+      "GPI_VALUE",
+      "GPI_EVENT_PENDING",
+      "GPI_VALUE_ALL",
+      "GPI_EVENT_PENDING_ALL",
+      "MUTE_FUNCTION_ENABLE"
     ]
   },
   "ears_subset": [
@@ -85,6 +106,42 @@
       "values": 2,
       "type": "uint16",
       "flex_match": true
+    },
+    {
+      "command": "AUDIO_MGR_OP_CH3",
+      "resource_id": 35,
+      "command_id": 28,
+      "values": 2,
+      "type": "uint8",
+      "access": "read_side_of_rw",
+      "flex_match": true
+    },
+    {
+      "command": "AUDIO_MGR_OP_CH4",
+      "resource_id": 35,
+      "command_id": 29,
+      "values": 2,
+      "type": "uint8",
+      "access": "read_side_of_rw",
+      "flex_match": true
+    },
+    {
+      "command": "AUDIO_MGR_OP_CH5",
+      "resource_id": 35,
+      "command_id": 30,
+      "values": 2,
+      "type": "uint8",
+      "access": "read_side_of_rw",
+      "flex_match": true
+    },
+    {
+      "command": "AUDIO_MGR_OP_CH6",
+      "resource_id": 35,
+      "command_id": 31,
+      "values": 2,
+      "type": "uint8",
+      "access": "read_side_of_rw",
+      "flex_match": true
     }
   ],
   "usb_discovery": {
@@ -105,7 +162,7 @@
     "Circular and linear arrays require geometry-specific firmware.",
     "USB and I2S firmware have different DFU paths and transport behavior.",
     "Do not expose SAVE_CONFIGURATION, CLEAR_CONFIGURATION, REBOOT, or DFU through the passive EARS telemetry class.",
-    "Six-channel USB mode changes the audio stream shape but not the selected passive control commands."
+    "Six-channel USB mode exposes processed stereo plus four direct-output lanes, but v1.0.2+ can reroute channels 3 through 6; inspect active route tuples before calibration."
   ],
   "reference_ids": [
     "flex-official-repository",
@@ -114,5 +171,12 @@
     "flex-seeed-python-control",
     "xvf3800-python-host",
     "xmos-xvf3800-documentation"
-  ]
+  ],
+  "usb_direct_output_routing": {
+    "introduced_in": "1.0.2",
+    "scope": "six-channel USB Flex firmware",
+    "default_topology": "Channels 1 and 2 are the normal configured processed outputs; channels 3 through 6 default to the four raw microphones.",
+    "runtime_behavior": "Channels 3 through 6 are independently configurable and saved configurations may persist.",
+    "ears_policy": "Expose read-only route inspection. Do not infer raw microphone identity from channel number alone before calibration."
+  }
 }
