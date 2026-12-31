@@ -175,7 +175,7 @@
   "usb_direct_output_routing": {
     "introduced_in": "1.0.2",
     "scope": "six-channel USB Flex firmware",
-    "default_topology": "Channels 1 and 2 are the normal configured processed outputs; channels 3 through 6 default to the four raw microphones.",
+    "default_topology": "Channels 1 and 2 are the normal configured processed outputs; channels 3 through 6 default to four raw microphone signals. Logical lane identity does not establish physical microphone order.",
     "runtime_behavior": "Channels 3 through 6 are independently configurable and saved configurations may persist.",
     "ears_policy": "Expose read-only route inspection. Do not infer raw microphone identity from channel number alone before calibration."
   }
