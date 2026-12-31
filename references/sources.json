@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-09-02T00:00:00Z",
+  "updated_at": "2026-12-31T00:53:00Z",
   "policy": {
     "purpose": "Canonical link ledger for EARS source material.",
     "usage": "Research and hardware notes should cite stable reference IDs from this file. Direct URLs may be repeated only when portability requires it.",
@@ -20,8 +20,8 @@
       "url": "https://github.com/respeaker/reSpeaker_Flex",
       "kind": "official_repository",
       "publisher": "ReSpeaker",
-      "accessed_at": "2026-09-01",
-      "revision": "0225b7fbd331f307aa2b04a2f53b514c1adfaef4",
+      "accessed_at": "2026-12-30",
+      "revision": "503bb34fb870b9bb6d62ea5b4520f1a5962952a0",
       "relevance": [
         "firmware inventory",
         "Python control protocol",
@@ -35,12 +35,13 @@
       "url": "https://github.com/respeaker/reSpeaker_Flex/blob/main/python_control/xvf_host.py",
       "kind": "official_source",
       "publisher": "ReSpeaker",
-      "accessed_at": "2026-09-01",
-      "blob_sha": "c0e08f24c60aaa78eac3533ea7761875a9cdfc3c",
+      "accessed_at": "2026-12-30",
+      "blob_sha": "a38ba4efd2e71df08b231fa277b03c389c818f14",
       "relevance": [
         "vendor-control schema",
         "USB discovery",
-        "command compatibility"
+        "command compatibility",
+        "six-channel direct-output routing"
       ]
     },
     {
@@ -119,8 +120,8 @@
       "url": "https://github.com/respeaker/reSpeaker_XVF3800_USB_4MIC_ARRAY",
       "kind": "official_repository",
       "publisher": "ReSpeaker",
-      "accessed_at": "2026-09-01",
-      "revision": "a652fe79da3a292b25decc0e1e7f267d29bb0284",
+      "accessed_at": "2026-12-30",
+      "revision": "c410f94ba366ebb7eab0db27d8f309b072d8a203",
       "relevance": [
         "baseline command table",
         "firmware comparison",
@@ -133,8 +134,8 @@
       "url": "https://github.com/respeaker/reSpeaker_XVF3800_USB_4MIC_ARRAY/blob/master/python_control/xvf_host.py",
       "kind": "official_source",
       "publisher": "ReSpeaker",
-      "accessed_at": "2026-09-01",
-      "blob_sha": "a5f43338b927ab187e4b5bd0c5049ebc5f11a249",
+      "accessed_at": "2026-12-30",
+      "blob_sha": "4dc63d9ea767e9ba1164204d5672d5e35879464b",
       "relevance": [
         "cross-device protocol comparison"
       ]

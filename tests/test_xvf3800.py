@@ -6,7 +6,7 @@ from collections.abc import Sequence
 
 import pytest
 
-from ears.xvf3800 import XVF3800, DeviceStatusError
+from ears.xvf3800 import DeviceStatusError, UnsupportedFirmwareError, XVF3800
 
 
 class FakeDevice:
@@ -69,3 +69,35 @@ def test_unknown_status_is_rejected() -> None:
 
     with pytest.raises(DeviceStatusError):
         ears.firmware_version()
+
+
+def test_flex_usb_direct_output_routes_are_read_only() -> None:
+    """Read the four v1.0.2+ route tuples without issuing any writes."""
+    device = FakeDevice(
+        {
+            (48, 0x80): [bytes([0, 1, 0, 5])],
+            (35, 0x80 | 28): [bytes([0, 2, 0])],
+            (35, 0x80 | 29): [bytes([0, 2, 1])],
+            (35, 0x80 | 30): [bytes([0, 2, 2])],
+            (35, 0x80 | 31): [bytes([0, 2, 3])],
+        }
+    )
+
+    ears = XVF3800(device)
+    routes = ears.usb_direct_output_routes()
+
+    assert [(route.channel, route.category, route.source) for route in routes] == [
+        (3, 2, 0),
+        (4, 2, 1),
+        (5, 2, 2),
+        (6, 2, 3),
+    ]
+
+
+def test_flex_route_inspection_rejects_pre_1_0_2_firmware() -> None:
+    """Avoid reading route registers that did not exist before Flex v1.0.2."""
+    device = FakeDevice({(48, 0x80): [bytes([0, 1, 0, 1])]})
+    ears = XVF3800(device)
+
+    with pytest.raises(UnsupportedFirmwareError):
+        ears.usb_direct_output_routes()
